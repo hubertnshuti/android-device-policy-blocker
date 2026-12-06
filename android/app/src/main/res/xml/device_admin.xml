@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Device Owner policies (package suspension, user restrictions, always-on VPN) need no legacy
+     device-admin policy declarations. -->
+<device-admin>
+    <uses-policies />
+</device-admin>
