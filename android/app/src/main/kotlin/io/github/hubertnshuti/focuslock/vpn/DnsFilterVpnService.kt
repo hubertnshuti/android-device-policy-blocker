@@ -4,7 +4,6 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.VpnService
-import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.util.Log
 import io.github.hubertnshuti.focuslock.core.DomainMatcher
@@ -135,7 +134,7 @@ class DnsFilterVpnService : VpnService() {
                 .addRoute(DNS_V4, 32)
                 .addRoute(DNS_V6, 128)
                 .addDisallowedApplication(packageName) // our own resolver traffic uses the real network
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) builder.setMetered(false)
+                .setMetered(false) // do not make the underlying network look metered
             for (entry in ENCRYPTED_DNS_RESOLVERS) {
                 val address = entry.substringBefore('/')
                 val prefix = entry.substringAfter('/', if (address.contains(':')) "128" else "32").toInt()
