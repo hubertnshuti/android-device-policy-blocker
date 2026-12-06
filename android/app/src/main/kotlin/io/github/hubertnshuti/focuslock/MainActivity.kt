@@ -1,4 +1,4 @@
-package io.github.hubertnshuti.focus_lock
+package io.github.hubertnshuti.focuslock
 
 import io.flutter.embedding.android.FlutterActivity
 
